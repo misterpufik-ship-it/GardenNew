@@ -183,11 +183,15 @@ function gl_age_gate_render_assets()
 
     gl_age_gate_lib_loaded();
 
+    $rendered = true;
+    if (time() < strtotime('2027-01-12T00:00:00+03:00')) {
+        echo '<link rel="stylesheet" href="' . gl_age_gate_asset_url('holiday-hours.css') . '">';
+        echo '<script defer src="' . gl_age_gate_asset_url('holiday-hours.js') . '"></script>';
+    }
+
     if ( !garden_age_gate_should_show() ) {
         return;
     }
-
-    $rendered = true;
 
     $settings = garden_age_gate_get_settings();
     $config = garden_age_gate_js_config();

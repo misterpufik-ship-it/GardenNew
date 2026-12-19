@@ -1,0 +1,44 @@
+.gl-hours {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: min(440px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 28px 22px 24px;
+    background: #0a0a0a;
+    color: #dcd4be;
+    border: 1px solid #c5a059;
+    box-shadow: 0 0 30px rgba(197,160,89,.2);
+    font: 15px/1.5 Montserrat, sans-serif;
+}
+.gl-hours::backdrop { background: rgba(0,0,0,.85); backdrop-filter: blur(10px); }
+.gl-hours-logo { display: block; width: 56px; height: 52px; object-fit: contain; margin: 0 auto 10px; }
+.gl-hours h2 {
+    margin: 0;
+    text-align: center;
+    font: italic 400 24px/1.25 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: .02em;
+}
+.gl-hours h2, .gl-hours dd {
+    background: linear-gradient(to right, #8e7037, #c5a059 40%, #ffeebb 50%, #c5a059 60%, #8e7037);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gl-hours-shine 5s linear infinite;
+}
+@keyframes gl-hours-shine { to { background-position: 100% center; } }
+@media (prefers-reduced-motion: reduce) { .gl-hours h2, .gl-hours dd { animation: none; } }
+.gl-hours dl { margin: 22px 0 0; }
+.gl-hours dt { color: #fff; }
+.gl-hours dl div { display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid #c5a05940; }
+.gl-hours dd { margin: 0; font-variant-numeric: tabular-nums; }
+.gl-hours-close, .gl-hours-tab { cursor: pointer; color: #e1c894; }
+.gl-hours-close { position: absolute; top: 0; right: 0; width: 40px; height: 40px; font-size: 25px; background: transparent; border: 0; }
+.gl-hours-tab { position: fixed; left: 0; top: 55%; z-index: 950; writing-mode: vertical-rl; padding: 14px 7px; background: #121210; border: 1px solid #977946; border-left: 0; border-radius: 0 6px 6px 0; font: 500 12px/1.4 Montserrat, sans-serif; }
+.gl-hours-tab { background: rgba(22, 21, 18, .78); color: #c0b9a9; border-color: rgba(151, 121, 70, .35); }
+.gl-hours-tab:hover, .gl-hours-tab:focus-visible { background: #121210; color: #e1c894; border-color: #977946; }
+.gl-hours-tab[hidden] { display: none; }
