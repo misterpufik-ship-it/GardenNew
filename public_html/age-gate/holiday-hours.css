@@ -37,7 +37,8 @@
 .gl-hours dl div { display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid #c5a05940; }
 .gl-hours dd { margin: 0; font-variant-numeric: tabular-nums; }
 .gl-hours-close, .gl-hours-tab { cursor: pointer; color: #e1c894; }
-.gl-hours-close { position: absolute; top: 0; right: 0; width: 40px; height: 40px; font-size: 25px; background: transparent; border: 0; }
+.gl-hours-close { appearance: none; -webkit-appearance: none; -webkit-tap-highlight-color: transparent; box-shadow: none; outline: none; position: absolute; top: 0; right: 0; width: 40px; height: 40px; font-size: 25px; background: transparent; border: 0; }
+.gl-hours-close:focus-visible { outline: 1px solid #c5a059; outline-offset: -5px; }
 .gl-hours-tab { position: fixed; left: 0; top: 55%; z-index: 950; writing-mode: vertical-rl; padding: 14px 7px; background: #121210; border: 1px solid #977946; border-left: 0; border-radius: 0 6px 6px 0; font: 500 12px/1.4 Montserrat, sans-serif; }
 .gl-hours-tab { background: rgba(22, 21, 18, .78); color: #c0b9a9; border-color: rgba(151, 121, 70, .35); }
 .gl-hours-tab:hover, .gl-hours-tab:focus-visible { background: #121210; color: #e1c894; border-color: #977946; }
